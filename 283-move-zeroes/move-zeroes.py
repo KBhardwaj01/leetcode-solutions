@@ -14,8 +14,6 @@ class Solution:
 #slow
 #	Mark the next position where a non-zero should be written.
         l=0
-    
-
         for r in range(len(nums)):
             if nums[r]!=0:
                 nums[r],nums[l]=nums[l],nums[r]
