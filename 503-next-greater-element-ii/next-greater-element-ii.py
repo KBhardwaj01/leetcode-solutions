@@ -4,15 +4,12 @@ class Solution:
         n=len(nums)
         ans=[-1]*n
         
-        for i in range(n):
-            while stack and nums[i]>nums[stack[-1]]:
-                idx=stack.pop()
-                ans[idx]=nums[i]
-            stack.append(i)
-        while stack:
-            for i in range(n):
-                while stack and nums[i]>nums[stack[-1]]:
-                    idx=stack.pop()
-                    ans[idx]=nums[i]
-            stack.pop()
+        for i in range(2*n):
+            idx=i%n
+            while stack and nums[idx]>nums[stack[-1]]:
+                prev=stack.pop()
+                ans[prev]=nums[idx]
+            if i<n:    
+                stack.append(i)
+        
         return ans
